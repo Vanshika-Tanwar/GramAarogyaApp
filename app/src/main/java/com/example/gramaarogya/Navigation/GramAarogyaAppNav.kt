@@ -57,8 +57,3 @@ fun GramAarogyaAppNav(navHostController : NavHostController){
 
 
 }
-
-@Composable
-fun ReportScreen(x0: NavHostController) {
-    TODO("Not yet implemented")
-}

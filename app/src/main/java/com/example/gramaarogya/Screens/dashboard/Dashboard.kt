@@ -56,12 +56,7 @@ fun Dashboard(navHostController: NavHostController, viewModel: ProfileViewModel 
     )
 )) {
     val featureList = listOf(
-        //DashboardFeatures(title = "Report Analysis", route = "report", description = "desc"),
-
-        //DashboardFeatures(title = "Nearby Clinics", route = "nearbyclinic", description = "desc"),
-        //DashboardFeatures(title = "Symptom Checker", route = "chatbot", description = "desc"),
-        //DashboardFeatures(title = "Health Records", route = "profile", description = "desc"),
-        //DashboardFeatures(title = stringResource(R.string.feature_report_title), route = "report", description = stringResource(R.string.feature_report_desc)),
+        DashboardFeatures(title = stringResource(R.string.feature_report_title), route = "report", description = stringResource(R.string.feature_report_desc)),
         DashboardFeatures(
             title = stringResource(R.string.feature_consult_title),
             route = "videocall",

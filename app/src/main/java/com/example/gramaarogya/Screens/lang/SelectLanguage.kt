@@ -47,17 +47,16 @@ fun SelectLanguage(navHostController: NavHostController) {
     var selected_language by remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
 
-    Scaffold (
+    Scaffold(
         containerColor = bgWhite,
         modifier = Modifier.fillMaxSize()
-    ) {
-        innerPadding ->
-        Box (
+    ) { innerPadding ->
+        Box(
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize()
         ) {
-            Column (
+            Column(
                 modifier = Modifier
                     .padding(20.dp)
                     .fillMaxSize()
@@ -70,12 +69,30 @@ fun SelectLanguage(navHostController: NavHostController) {
                         .size(300.dp)
                 )
                 Spacer(modifier = Modifier.height(20.dp))
-                Column (
+                Column(
                     modifier = Modifier.align(Alignment.CenterHorizontally)
                 ) {
-                    Text(text = stringResource(R.string.lang_choose_en), fontSize = 24.sp, style = TextStyle(color = textGrey), fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.CenterHorizontally))
-                    Text(text = stringResource(R.string.lang_choose_hi), fontSize = 24.sp, style = TextStyle(color = textGrey), fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.CenterHorizontally))
-                    Text(text = stringResource(R.string.lang_choose_pa), fontSize = 24.sp, style = TextStyle(color = textGrey), fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.CenterHorizontally))
+                    Text(
+                        text = stringResource(R.string.lang_choose_en),
+                        fontSize = 24.sp,
+                        style = TextStyle(color = textGrey),
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                    )
+                    Text(
+                        text = stringResource(R.string.lang_choose_hi),
+                        fontSize = 24.sp,
+                        style = TextStyle(color = textGrey),
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                    )
+                    Text(
+                        text = stringResource(R.string.lang_choose_pa),
+                        fontSize = 24.sp,
+                        style = TextStyle(color = textGrey),
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.align(Alignment.CenterHorizontally)
+                    )
 
                     // 1. angreji beat te
                     langaugeOption(
@@ -107,9 +124,10 @@ fun SelectLanguage(navHostController: NavHostController) {
                         //onClick = {navHostController.navigate(GramAarogyaAppNavItem.dashboardScreen.route) },
                         onClick = {
                             LanguageManager.save(context, selected_language!!)
-                            navHostController.navigate(GramAarogyaAppNavItem.SignUpScreen.route)
-                            (context as? Activity)?.recreate()
-                                  },
+                            navHostController.navigate(GramAarogyaAppNavItem.SignUpScreen.route) {
+                                popUpTo(GramAarogyaAppNavItem.langScreen.route) { inclusive = true }
+                            }
+                        },
                         enabled = (selected_language != null),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color.Black,
@@ -122,7 +140,11 @@ fun SelectLanguage(navHostController: NavHostController) {
                             .fillMaxWidth(0.6f)
                             .align(Alignment.CenterHorizontally)
                     ) {
-                        Text(text =  stringResource(R.string.lang_submit), style = TextStyle(color = bgWhite), fontWeight = FontWeight.Bold)
+                        Text(
+                            text = stringResource(R.string.lang_submit),
+                            style = TextStyle(color = bgWhite),
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
             }
@@ -131,7 +153,7 @@ fun SelectLanguage(navHostController: NavHostController) {
 }
 
 @Composable
-fun langaugeOption (
+fun langaugeOption(
     lang: String,
     lang_code: String,
     isSelected: Boolean,
@@ -141,7 +163,7 @@ fun langaugeOption (
         modifier = Modifier
             .clip(RoundedCornerShape(8.dp))
             .fillMaxWidth(0.85f)
-            .background(color = if(isSelected) selectionColor else optionColor)
+            .background(color = if (isSelected) selectionColor else optionColor)
             .clickable { onSelect() }
             .padding(8.dp)
     ) {

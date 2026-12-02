@@ -97,6 +97,9 @@
     <string name="report_h_attention">NEEDS ATTENTION</string>
     <string name="report_h_tips">TIPS</string>
     <string name="report_h_next">NEXT STEPS</string>
+    <string name="report_copy">Copy</string>
+    <string name="report_share">Share</string>
+    <string name="report_copied">Copied</string>
 
     <!-- Video call. Teammate is working on this screen, so these are ready for later -->
     <string name="video_cd_doctor_feed">Doctor video feed</string>

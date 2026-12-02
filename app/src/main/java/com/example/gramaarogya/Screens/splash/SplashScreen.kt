@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -20,6 +21,7 @@ import com.example.gramaarogya.Navigation.GramAarogyaAppNavItem
 import com.example.gramaarogya.R
 import com.example.gramaarogya.ui.theme.bgWhite
 import com.example.gramaarogya.ui.theme.selectionColor
+import kotlinx.coroutines.delay
 
 @Composable
 fun SplashScreen(navHostController: NavHostController?=null) {
@@ -53,9 +55,11 @@ fun SplashScreen(navHostController: NavHostController?=null) {
                 color = selectionColor
             )
         }
-        Handler(Looper.getMainLooper()).postDelayed(
-            Runnable { navHostController?.navigate(GramAarogyaAppNavItem.langScreen.route) },
-            2500
-        )
+        LaunchedEffect(Unit) {
+            delay(2500)
+            navHostController?.navigate(GramAarogyaAppNavItem.langScreen.route) {
+                popUpTo(GramAarogyaAppNavItem.splashScreen.route) { inclusive = true }
+            }
+        }
     }
 }

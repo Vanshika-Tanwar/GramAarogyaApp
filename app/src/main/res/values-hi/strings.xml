@@ -86,6 +86,9 @@
     <string name="report_h_attention">ध्यान देने योग्य बातें</string>
     <string name="report_h_tips">सुझाव</string>
     <string name="report_h_next">अगले कदम</string>
+    <string name="report_copy">कॉपी करें</string>
+    <string name="report_share">शेयर करें</string>
+    <string name="report_copied">कॉपी हो गया</string>
 
     <!-- Video call -->
     <string name="video_cd_doctor_feed">डॉक्टर का वीडियो</string>

@@ -337,7 +337,7 @@ fun RegisterScreen(
                             GramAarogyaAppNavItem.SignInScreen.route
                         ) {
                             popUpTo(GramAarogyaAppNavItem.SignUpScreen.route) {
-                                inclusive = false
+                                inclusive = true
                             }
                         }
                     }
@@ -358,7 +358,7 @@ fun RegisterScreen(
                                 GramAarogyaAppNavItem.SignInScreen.route
                             ) {
                                 popUpTo(GramAarogyaAppNavItem.SignUpScreen.route) {
-                                    inclusive = false
+                                    inclusive = true
                                 }
                             }
                         }
