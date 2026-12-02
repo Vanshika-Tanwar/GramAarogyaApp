@@ -6,8 +6,14 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.gramaarogya.Database.Clinic.SavedClinicDao
+import com.example.gramaarogya.Database.Clinic.SavedClinicEntity
 import com.example.gramaarogya.Database.User.UserDao
 import com.example.gramaarogya.Repository.Auth.SessionManager
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class UserProfile(
@@ -20,7 +26,8 @@ data class UserProfile(
 )
 
 class ProfileViewModel(
-    private val userDao: UserDao
+    private val userDao: UserDao,
+    private val savedClinicDao: SavedClinicDao? = null
 ) : ViewModel() {
 
     var profile by mutableStateOf(UserProfile())
@@ -31,6 +38,14 @@ class ProfileViewModel(
 
     var error by mutableStateOf<String?>(null)
         private set
+
+    val savedClinics: StateFlow<List<SavedClinicEntity>> =
+        (savedClinicDao?.getAllSavedClinicsFlow() ?: flowOf(emptyList()))
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = emptyList()
+            )
 
     init {
         fetchProfile()
@@ -70,16 +85,23 @@ class ProfileViewModel(
             }
         }
     }
+
+    fun removeSavedClinic(clinic: SavedClinicEntity) {
+        viewModelScope.launch {
+            savedClinicDao?.deleteSavedClinic(clinic.title, clinic.address)
+        }
+    }
 }
 
 class ProfileViewModelFactory(
-    private val userDao: UserDao
+    private val userDao: UserDao,
+    private val savedClinicDao: SavedClinicDao? = null
 ) : ViewModelProvider.Factory {
 
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         if (modelClass.isAssignableFrom(ProfileViewModel::class.java)) {
-            return ProfileViewModel(userDao) as T
+            return ProfileViewModel(userDao, savedClinicDao) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }

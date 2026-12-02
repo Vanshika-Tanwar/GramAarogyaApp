@@ -1,4 +1,5 @@
 package com.example.gramaarogya.Screens.nearby
+
 import android.annotation.SuppressLint
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -17,18 +18,27 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -36,67 +46,79 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import com.example.gramaarogya.Database.AppDatabase
 import com.example.gramaarogya.Models.Clinics
+import com.example.gramaarogya.R
+import com.example.gramaarogya.Screens.maps.MapScreen
+import com.example.gramaarogya.Screens.maps.MapsViewModel
 import com.example.gramaarogya.ui.theme.bgWhite
 import com.example.gramaarogya.ui.theme.borderLightGrey
 import com.example.gramaarogya.ui.theme.searchBarGrey
 import com.example.gramaarogya.ui.theme.textLightGrey
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.filled.Videocam
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.ImeAction
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
-import com.example.gramaarogya.R
-import com.example.gramaarogya.Screens.maps.MapScreen
-import com.example.gramaarogya.Screens.maps.MapsViewModel
 
 @SuppressLint("ViewModelConstructorInComposable")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NearbyClinics(navHostController: NavHostController) {
+    val context = LocalContext.current
     val mapsViewModel: MapsViewModel = viewModel()
+    val savedClinicViewModel: SavedClinicViewModel = viewModel(
+        factory = SavedClinicViewModelFactory(
+            AppDatabase.getDatabase(context).savedClinicDao()
+        )
+    )
+
     val clinicList = mapsViewModel.state.nearbyClinics
+    val savedClinics by savedClinicViewModel.savedClinics.collectAsState()
 
     var text by remember { mutableStateOf("") }
     var active by remember { mutableStateOf(false) }
 
-    Scaffold (
+    val filteredClinicList = remember(clinicList, text) {
+        if (text.isBlank()) {
+            clinicList
+        } else {
+            clinicList.filter {
+                it.title.contains(text, ignoreCase = true) || it.address.contains(text, ignoreCase = true)
+            }
+        }
+    }
+
+    Scaffold(
         containerColor = bgWhite,
         modifier = Modifier.fillMaxSize()
-    ) {
-        innerPadding ->
-        Box (
+    ) { innerPadding ->
+        Box(
             modifier = Modifier
                 .padding(innerPadding)
                 .background(bgWhite)
                 .fillMaxSize()
-                //.padding(10.dp)
         ) {
             Column(
                 modifier = Modifier
-                    //.padding(horizontal = 5.dp)
                     .background(bgWhite)
                     .fillMaxSize()
                     .align(Alignment.Center)
             ) {
                 CustomSearchBar(
                     text = text,
-                    onTextChange = { text = it },
+                    onTextChange = {
+                        text = it
+                        active = it.isNotEmpty()
+                    },
                     onSearch = {
-                        // Perform your search query here
                         active = false
-                        // Log the search query for debugging
-                        println("Searching for: $text")
                     },
                     onCloseClick = {
                         text = ""
@@ -108,7 +130,7 @@ fun NearbyClinics(navHostController: NavHostController) {
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Box (
+                Box(
                     modifier = Modifier.padding(horizontal = 10.dp)
                 ) {
                     if (text.isEmpty() && !active) {
@@ -125,16 +147,11 @@ fun NearbyClinics(navHostController: NavHostController) {
                         .background(Color.White)
                         .fillMaxWidth()
                         .fillMaxHeight(0.45f)
-//                        .shadow(
-//                            elevation = 16.dp,
-//                            spotColor = Color.Black.copy(alpha = 0.6f),
-//                            ambientColor = Color.Black.copy(alpha = 0.5f)
-//                        )
                 ) {
                     MapScreen(mapsViewModel)
                     Box(
                         modifier = Modifier
-                            .align(Alignment.BottomCenter) // Align to the bottom of the map container
+                            .align(Alignment.BottomCenter)
                             .fillMaxWidth()
                             .height(25.dp)
                             .background(
@@ -147,7 +164,7 @@ fun NearbyClinics(navHostController: NavHostController) {
                     )
                     Box(
                         modifier = Modifier
-                            .align(Alignment.TopCenter) // Align to the bottom of the map container
+                            .align(Alignment.TopCenter)
                             .fillMaxWidth()
                             .height(25.dp)
                             .background(
@@ -160,7 +177,7 @@ fun NearbyClinics(navHostController: NavHostController) {
                     )
                 }
                 Spacer(modifier = Modifier.height(10.dp))
-                Box (
+                Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(10.dp)
@@ -177,9 +194,14 @@ fun NearbyClinics(navHostController: NavHostController) {
                         )
                 ) {
                     LazyColumn(
-                        modifier = Modifier.fillMaxSize().padding(vertical = 6.dp)
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(vertical = 6.dp)
                     ) {
-                        items(clinicList) { clinics ->
+                        items(filteredClinicList) { clinics ->
+                            val isSaved = savedClinics.any {
+                                it.title == clinics.title && it.address == clinics.address
+                            }
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -190,14 +212,14 @@ fun NearbyClinics(navHostController: NavHostController) {
                                     containerColor = searchBarGrey
                                 )
                             ) {
-                                // Your existing displayClinics composable goes here
                                 displayClinics(
-                                    clinics = clinics
+                                    clinics = clinics,
+                                    isSaved = isSaved,
+                                    onFavoriteClick = {
+                                        savedClinicViewModel.toggleSaveClinic(clinics)
+                                    }
                                 )
                             }
-//                            displayClinics(
-//                                clinics = clinics
-//                            )
                         }
                     }
                 }
@@ -207,25 +229,24 @@ fun NearbyClinics(navHostController: NavHostController) {
 }
 
 @Composable
-fun displayClinics(clinics: Clinics) {
-    Row (
+fun displayClinics(
+    clinics: Clinics,
+    isSaved: Boolean = false,
+    onFavoriteClick: () -> Unit = {}
+) {
+    Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 5.dp)
+            .padding(horizontal = 5.dp, vertical = 4.dp)
     ) {
-//        Icon(
-//            imageVector = Icons.Default.AddCircle,
-//            contentDescription = "hospital plus sign"
-//        )
-//        Spacer(modifier = Modifier.width(10.dp))
         Column(
             modifier = Modifier
-                .fillMaxWidth()
+                .weight(1f)
                 .padding(5.dp)
         ) {
             Text(text = clinics.title, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-            Row (
+            Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
@@ -238,7 +259,7 @@ fun displayClinics(clinics: Clinics) {
                     style = TextStyle(color = textLightGrey)
                 )
             }
-            Row (
+            Row(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
@@ -261,6 +282,13 @@ fun displayClinics(clinics: Clinics) {
                 }
             }
         }
+        IconButton(onClick = onFavoriteClick) {
+            Icon(
+                imageVector = if (isSaved) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
+                contentDescription = stringResource(R.string.profile_favorite_cd),
+                tint = if (isSaved) Color.Red else Color.Gray
+            )
+        }
     }
 }
 
@@ -273,7 +301,7 @@ fun CustomSearchBar(
     modifier: Modifier = Modifier,
     active: Boolean
 ) {
-    Column (
+    Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

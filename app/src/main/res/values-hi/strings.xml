@@ -51,7 +51,9 @@
     <string name="profile_address">पता</string>
     <string name="profile_dob">जन्म तिथि</string>
     <string name="profile_gender">लिंग</string>
-    <string name="profile_recent_consultations">हाल की सलाह</string>
+    <string name="profile_saved_clinics">सेव किए गए क्लिनिक</string>
+    <string name="profile_no_saved_clinics">अभी कोई क्लिनिक सेव नहीं है।</string>
+    <string name="profile_favorite_cd">क्लिनिक को पसंदीदा बनाएं</string>
 
     <!-- Symptom checker chatbot -->
     <string name="bot_name">डॉक्टर साहब</string>
