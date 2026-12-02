@@ -56,12 +56,12 @@ fun Dashboard(navHostController: NavHostController, viewModel: ProfileViewModel 
     )
 )) {
     val featureList = listOf(
-        DashboardFeatures(title = "Report Analysis", route = "report", description = "desc"),
+        //DashboardFeatures(title = "Report Analysis", route = "report", description = "desc"),
 
-        DashboardFeatures(title = "Nearby Clinics", route = "nearbyclinic", description = "desc"),
-        DashboardFeatures(title = "Symptom Checker", route = "chatbot", description = "desc"),
-        DashboardFeatures(title = "Health Records", route = "profile", description = "desc"),
-        DashboardFeatures(title = stringResource(R.string.feature_report_title), route = "report", description = stringResource(R.string.feature_report_desc)),
+        //DashboardFeatures(title = "Nearby Clinics", route = "nearbyclinic", description = "desc"),
+        //DashboardFeatures(title = "Symptom Checker", route = "chatbot", description = "desc"),
+        //DashboardFeatures(title = "Health Records", route = "profile", description = "desc"),
+        //DashboardFeatures(title = stringResource(R.string.feature_report_title), route = "report", description = stringResource(R.string.feature_report_desc)),
         DashboardFeatures(
             title = stringResource(R.string.feature_consult_title),
             route = "videocall",
@@ -71,23 +71,19 @@ fun Dashboard(navHostController: NavHostController, viewModel: ProfileViewModel 
         DashboardFeatures(title = stringResource(R.string.feature_clinics_title), route = "nearbyclinic", description = stringResource(R.string.feature_clinics_desc)),
         DashboardFeatures(title = stringResource(R.string.feature_symptom_title), route = "chatbot", description = stringResource(R.string.feature_symptom_desc)),
         DashboardFeatures(title = stringResource(R.string.feature_records_title), route = "profile", description = stringResource(R.string.feature_records_desc)),
-        DashboardFeatures(
-            title = stringResource(R.string.feature_medicine_title),
-            route = "nearbyclinic",
-            description = "desc",
-        ),
-        DashboardFeatures(
-            title = "Consult a Doctor",
-            route = "videocall",
-            description = "desc",
-            imgResID = R.drawable.logo
-        ),
-            description = stringResource(R.string.feature_medicine_desc),
-        )
-
-
+//        DashboardFeatures(
+//            title = stringResource(R.string.feature_medicine_title),
+//            route = "nearbyclinic",
+//            description = stringResource(R.string.feature_medicine_desc),
+//        ), // TODO{FUTURE SCOPE - REQUIRES LARGE SCALE + AUTHORITY BACKED INFO AND SETUP}
+//        DashboardFeatures(
+//            title = "Consult a Doctor",
+//            route = "videocall",
+//            description = "desc",
+//            imgResID = R.drawable.logo
+//        )
     )
-    val patientName = viewModel.profile.name.ifBlank { "Jaspreet Singh" }
+    val patientName = viewModel.profile.name.ifBlank { "user" }
 
     Scaffold(
         containerColor = bgWhite,
@@ -163,7 +159,7 @@ fun Dashboard(navHostController: NavHostController, viewModel: ProfileViewModel 
                         items(featureList) { features ->
                             displayFeatures(
                                 dashboardFeatures = features,
-                                onClick = { navHostController?.navigate(features.route) }
+                                onClick = { navHostController.navigate(features.route) }
                             )
                         }
                     }
