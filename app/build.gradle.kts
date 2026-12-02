@@ -68,6 +68,7 @@ dependencies {
     implementation(libs.generativeai)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
+    implementation(libs.stream.webrtc.android)
     //implementation(libs.play.services.cast.framework)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
